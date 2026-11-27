@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { trackPageView, trackSectionView } from "@/lib/analytics";
+import { syncZoomInfoPageUrl, trackZoomInfoPageView } from "@/lib/zoominfo";
 
 const SECTION_IDS = [
   "home",
@@ -20,10 +21,13 @@ const SECTION_IDS = [
 /**
  * Emits page_view on route changes and section_view when homepage
  * sections enter the viewport (once per section per page load).
+ * Also re-fires ZoomInfo WebSights on SPA navigations (zi-tag only
+ * records the first full document load by default).
  */
 export function AnalyticsTracker() {
   const location = useLocation();
   const seenSections = useRef(new Set<string>());
+  const isFirstZoomInfoView = useRef(true);
 
   useEffect(() => {
     if (location.pathname.startsWith("/admin")) return;
@@ -31,6 +35,17 @@ export function AnalyticsTracker() {
     trackPageView(path);
     seenSections.current = new Set();
   }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (location.pathname.startsWith("/admin")) return;
+    // Initial load is already captured by the head zi-tag snippet.
+    if (isFirstZoomInfoView.current) {
+      isFirstZoomInfoView.current = false;
+      syncZoomInfoPageUrl();
+      return;
+    }
+    trackZoomInfoPageView();
+  }, [location.pathname]);
 
   useEffect(() => {
     if (location.pathname !== "/" && location.pathname !== "/index.html") return;
