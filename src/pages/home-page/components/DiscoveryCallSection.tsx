@@ -949,10 +949,6 @@ const DiscoveryCallSection = () => {
                 </div>
               </div>
 
-              <p className="discovery-preview-note">
-                Preview schedule · Live booking is not connected yet.
-              </p>
-
               <div className="discovery-slots-header">
                 <h4 id="discovery-slot-range">
                   {`${formatDay(slotWeekStart, {

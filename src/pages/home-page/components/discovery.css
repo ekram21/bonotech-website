@@ -57,7 +57,6 @@
 .discovery-clock-format{display:flex;gap:3px}
 .discovery-clock-format button{width:34px;min-height:34px;padding:0;border:0;border-radius:4px;background:transparent;font:400 11px Montserrat,sans-serif;color:#a38bb6;cursor:pointer}
 .discovery-clock-format button[aria-pressed=true]{background:#bd8aea1c;color:#ead7fa}
-.discovery-preview-note{margin:14px 0 0;font-size:11px;line-height:1.5;color:#cbb2de}
 .discovery-slots-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:19px 0 14px}
 .discovery-slots-header h4{margin:0;font-size:13px;font-weight:500;letter-spacing:-.02em}
 .discovery-slots-header>span{font-size:10px;color:#b69bc9}
